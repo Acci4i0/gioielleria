@@ -1,0 +1,61 @@
+{# Monogramma Fochesato: i tratti bianchi della maschera si disegnano (fm.js), le forme piene restano quelle del logo #}
+{% macro mono(cls='') %}
+{% set id = uid() %}
+<svg class="mono {{ cls }}" viewBox="69 19 67 96" data-mono aria-hidden="true">
+  <mask id="{{ id }}" maskUnits="userSpaceOnUse" x="60" y="10" width="90" height="110">
+    <g fill="none" stroke="#fff">
+      <path data-d="main" pathLength="1" stroke-width="9.5" d="M105.5 36.5A28.2 28.2 0 0 0 95 91.4"/>
+      <path data-d="main" pathLength="1" stroke-width="9" d="M99 93.4A28.5 28.5 0 0 0 134.5 74"/>
+      <path data-d="main" pathLength="1" stroke-width="16" d="M130 44C117 42 109 56 104.5 68C100 82 99 92 94 102C90 110 83 113 77 112C69 111 69 104 78 104.5"/>
+      <path data-d="main" pathLength="1" stroke-width="8" d="M110 36.8Q121 37 130 47"/>
+      <path data-d="bar" pathLength="1" stroke-width="7" d="M100 71.8H114"/>
+      <path data-d="bar" pathLength="1" stroke-width="7" d="M100 71.8H87"/>
+      <path data-d="gem" pathLength="1" stroke-width="30" d="M106 39V20"/>
+    </g>
+  </mask>
+  <g fill="currentColor" mask="url(#{{ id }})"><use href="#fm-mono"/></g>
+</svg>
+{% endmacro %}
+
+{% macro word(name, cls='') %}<svg class="{{ cls }}" viewBox="{{ logo[name].vb }}" aria-hidden="true"><use href="#fm-{{ name }}" fill="currentColor"/></svg>{% endmacro %}
+
+{% macro img(i, sizes='100vw', alt='', eager=false) %}<img src="{{ i.set[[1, i.set|length - 1]|min][0] }}" srcset="{% for s, w in i.set %}{{ s }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="{{ sizes }}" width="{{ i.w }}" height="{{ i.h }}" alt="{{ alt }}" {{ 'loading=eager fetchpriority=high' if eager else 'loading=lazy' }} decoding="async">{% endmacro %}
+
+{# MediaBlock di claudetype: y ±50, scala 1.1→1, opacità a immagine caricata, didascalia che si apre #}
+{% macro media(i, radius='small', cls='', sizes='100vw', alt='', caption='', eager=false, pos='') %}
+<div class="media {{ cls }}" data-media>
+  <div class="media-clip r-{{ radius }}"><div class="media-zoom"><div class="media-fade"{% if pos %} style="--pos:{{ pos }}"{% endif %}>{{ img(i, sizes, alt, eager) }}</div></div></div>
+  {% if caption %}<button class="caption" type="button"><span class="caption-plus" aria-hidden="true">+</span><span class="caption-text">{{ caption }}</span></button>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro title(eyebrow, text, gradient=false, ornament=false) %}
+<section class="title{{ ' title--grad' if gradient }}" data-title>
+  <div class="title-in" data-reveal>
+    <div data-item><span class="badge">{{ eyebrow }}</span></div>
+    <h2 data-item>{{ text|replace('\n', '<br>')|safe }}</h2>
+    {% if ornament %}<div class="title-orn" data-item>{{ mono('mono-orn') }}</div>{% endif %}
+  </div>
+  {% if gradient %}
+  <svg class="grad" viewBox="0 0 1000 2000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="g1" gradientUnits="userSpaceOnUse" cx="500" cy="520" r="900"><stop offset="0" stop-color="rgba(214,160,130,.34)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/><animate attributeName="r" values="780;1050;780" dur="20s" repeatCount="indefinite"/><animate attributeName="cx" values="450;550;460;540;450" dur="28s" repeatCount="indefinite"/><animate attributeName="cy" values="480;640;500;620;480" dur="26s" repeatCount="indefinite"/></radialGradient>
+      <radialGradient id="g2" gradientUnits="userSpaceOnUse" cx="820" cy="920" r="700"><stop offset="0" stop-color="rgba(224,176,66,.5)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/><animate attributeName="r" values="600;880;600" dur="22s" repeatCount="indefinite"/><animate attributeName="cx" values="740;900;760;880;740" dur="30s" repeatCount="indefinite"/><animate attributeName="cy" values="900;1060;920;1040;900" dur="27s" repeatCount="indefinite"/></radialGradient>
+      <radialGradient id="g3" gradientUnits="userSpaceOnUse" cx="260" cy="1450" r="950"><stop offset="0" stop-color="rgba(176,72,60,.24)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/><animate attributeName="r" values="840;1150;840" dur="24s" repeatCount="indefinite"/><animate attributeName="cx" values="200;340;220;320;200" dur="32s" repeatCount="indefinite"/><animate attributeName="cy" values="1380;1600;1420;1560;1380" dur="29s" repeatCount="indefinite"/></radialGradient>
+    </defs>
+    <rect width="1000" height="2000" fill="url(#g1)"/><rect width="1000" height="2000" fill="url(#g2)"/><rect width="1000" height="2000" fill="url(#g3)"/>
+  </svg>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{% macro card(p) %}
+<a class="pcard" href="{{ p.href }}">
+  <div class="media" data-media><div class="media-clip r-small pcard-tile"><div class="media-zoom"><div class="media-fade">{{ img(p.img, '(max-width: 767px) 100vw, 33vw', p.title) }}</div></div></div></div>
+  <h3>{{ p.name }}</h3>
+  <p class="pcard-brand">{{ p.brand }}</p>
+  <p class="pcard-price">{% if p.list_price %}<s><span class="sr">Prezzo di listino </span>{{ p.list_price|euro }}</s> {% endif %}{{ p.price|euro }}</p>
+</a>
+{% endmacro %}
+
+{% macro newsletter(cls='') %}<form class="nl {{ cls }}" data-nl><input type="email" name="email" placeholder="Email" aria-label="Email" required><button type="submit">Iscriviti</button></form>{% endmacro %}

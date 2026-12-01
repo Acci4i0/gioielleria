@@ -1,0 +1,13 @@
+<footer class="footer">
+  <div class="footer-top">
+    <nav class="footer-cols" aria-label="Footer">
+      {% for c in nav.footer %}<ul><li class="footer-h">{{ c.t }}</li>{% for t, h in c.l %}<li>{% if h %}<a href="{{ h }}"{% if h.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ t }}</a>{% else %}<span>{{ t }}</span>{% endif %}</li>{% endfor %}</ul>{% endfor %}
+    </nav>
+    <div class="footer-nl"><div class="footer-mono only-l">{{ m.mono('mono-inview') }}</div>{{ m.newsletter() }}</div>
+  </div>
+  <div class="footer-end">
+    <div class="footer-mono-m">{{ m.mono('mono-inview') }}</div>
+    {{ m.word('fochesato', 'footer-word') }}
+    <p>© 2026 Gioielleria Fochesato Snc di Fochesato Oscar &amp; C. • P.IVA IT02303430249 • <a href="privacy.html">Privacy</a></p>
+  </div>
+</footer>

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block preload %}{% for k in ['p15264139'] %}<link rel="preload" as="image" imagesrcset="{% for s, w in foto[k].set %}{{ s }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" imagesizes="(max-width: 767px) 100vw, 40vw" fetchpriority="high">{% endfor %}{% endblock %}
+{% block main %}
+{# 1. Hero a tre archi #}
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-head"><span class="badge">Gioielleria dal 2000</span><h1>Gioielli e orologi, a Chiampo</h1></div>
+    <div class="hero-grid">
+      {% for k, href, alt, pos in [('p9509036','collezione-collane.html','Collane','60% 40%'),('p15264139','collezione-orecchini.html','Orecchini','50% 35%'),('p7615245','collezione-novita.html','Novità','30% 40%')] %}
+      <div class="arch"><div class="arch-in" style="--i:{{ loop.index0 }}"><a href="{{ href }}" aria-label="{{ alt }}">{{ m.media(foto[k], 'none', 'fill', '(max-width: 767px) 100vw, 40vw', alt, '', loop.index == 2, pos) }}</a></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 2. Titolo su sfumatura #}
+<div class="over-hero">
+{{ m.title('La gioielleria', 'La cortesia di una volta,\nin una gioielleria dall’anima giovane', true, true) }}
+
+{# 3. Anteprima + foto che si scopre #}
+<section class="preview">
+  <div class="preview-panel" data-preview>
+    <a class="preview-link" href="collezione-collane.html" data-reveal>
+      <div class="preview-head" data-item><p>Oro e oro rosa</p><span class="badge badge--solid">In evidenza</span></div>
+      <p class="preview-big" data-item>La luce calda<br>dell’oro</p><div></div>
+    </a>
+    <div class="preview-cta" data-reveal><div data-item><a class="btn btn--soft" href="collezione-collane.html">Scopri le collane</a><a class="btn btn--brown" href="collezione-orecchini.html">Orecchini</a></div></div>
+  </div>
+  <div class="sticky" data-sticky><div class="sticky-box"><div class="sticky-move">{{ m.media(foto.u1777126413365, 'none', 'fill static', '(max-width: 767px) 300vw, 110vw', '', '') }}</div></div><button class="caption caption--abs" type="button"><span class="caption-plus" aria-hidden="true">+</span><span class="caption-text">Immagine d’atmosfera</span></button></div>
+
+  {# 4. Griglia 6 + 12 + 6 #}
+  <div class="cols">
+    <div class="col6"><div class="media seal" data-media><div class="media-clip r-big"><div class="media-zoom seal-in">{{ m.mono('mono-inview') }}<p>Dal 2000</p></div></div></div></div>
+    <div class="col12">{{ m.media(foto.u1785088602212, 'arch', '', '(max-width: 767px) 100vw, 50vw', 'Orecchini dorati', 'Orecchini · immagine d’atmosfera') }}</div>
+    <div class="col6">{{ m.media(foto.u1621879577260, 'small', '', '(max-width: 767px) 100vw, 25vw', 'Orologio al polso', 'Orologi · immagine d’atmosfera') }}</div>
+  </div>
+</section>
+</div>
+
+{# 5. Selezione prodotti (ShopPLP) #}
+<section class="shop">
+  {{ m.title('La selezione', 'Scelti per te') }}
+  <div class="shop-panel"><div class="shop-grid">{% for p in prodotti[:3] %}{{ m.card(p) }}{% endfor %}</div>
+  <div class="shop-more"><a class="btn btn--soft" href="collezione-novita.html">Vedi tutte le novità</a></div></div>
+</section>
+
+{# 6. Banner #}
+<section class="banner-wrap"><div class="banner" data-reveal="group">
+  <div class="banner-txt"><div data-item><span class="badge badge--gold">Idee regalo</span></div><h2 data-item>Un pensiero prezioso,<br>scelto insieme</h2><div data-item><a class="btn btn--glass" href="collezione-idee-regalo.html">Trova il regalo</a></div></div>
+  <div class="banner-img" data-item>{{ m.media(foto.u1653316889237, 'archleft', 'fill', '(max-width: 767px) 100vw, 50vw', 'Anello su nastro di raso', 'Immagine d’atmosfera', false, '62% 50%') }}</div>
+</div></section>
+
+{# 7. Newsletter #}
+<section class="news-wrap"><div class="news" data-reveal="group">
+  <h3 data-item>Novità dalla gioielleria</h3><p data-item>Nuovi arrivi, idee per le ricorrenze<br>e consigli dal nostro Magazine.</p>
+  <div class="news-form" data-item>{{ m.newsletter() }}</div>
+  <div class="news-img" data-item>{{ m.media(foto.u1515562141207, 'xsmall', 'fill', '450px', 'Collana di perle') }}</div>
+</div></section>
+{% endblock %}

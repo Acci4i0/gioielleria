@@ -1,0 +1,24 @@
+{% import "macros.html" as m with context %}
+<!doctype html>
+<html lang="it" class="{{ 'is-home' if page == 'home' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ title }}</title>
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
+  {% block preload %}{% endblock %}
+  <link rel="stylesheet" href="assets/css/fm.css">
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.fmLoaded||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-loader')}catch(e){}</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="fm-mono"><path d="{{ logo.anello_sx }}"/><path d="{{ logo.anello_dx }}"/><path d="{{ logo.f }}"/><path d="{{ logo.diamante }}"/></g><path id="fm-fochesato" fill-rule="evenodd" d="{{ logo.fochesato.d }}"/><path id="fm-gioielleria" fill-rule="evenodd" d="{{ logo.gioielleria.d }}"/></defs></svg>
+  <div class="loader" aria-hidden="true">{{ m.mono('mono-loader') }}</div>
+  {% include "header.html" %}
+  <main>{% block main %}{% endblock %}</main>
+  {% include "footer.html" %}
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/fm.js" defer></script>
+</body>
+</html>
