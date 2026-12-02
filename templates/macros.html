@@ -29,8 +29,16 @@
 </div>
 {% endmacro %}
 
-{% macro title(eyebrow, text, gradient=false, ornament=false) %}
-<section class="title{{ ' title--grad' if gradient }}" data-title>
+{# Video: muto, in loop; fm.js sceglie la versione leggera sui telefoni #}
+{% macro video(name, radius='small', cls='', caption='Video d’atmosfera') %}
+<div class="media {{ cls }}" data-media>
+  <div class="media-clip r-{{ radius }}"><div class="media-zoom"><div class="media-fade"><video muted loop playsinline autoplay preload="none" poster="assets/video/{{ name }}-poster.webp" data-video="{{ name }}" aria-hidden="true"></video></div></div></div>
+  {% if caption and 'static' not in cls %}<button class="caption" type="button"><span class="caption-plus" aria-hidden="true">+</span><span class="caption-text">{{ caption }}</span></button>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro title(eyebrow, text, gradient=false, ornament=false, big=false) %}
+<section class="title{{ ' title--grad' if gradient }}{{ ' title--big' if big }}" data-title>
   <div class="title-in" data-reveal>
     <div data-item><span class="badge">{{ eyebrow }}</span></div>
     <h2 data-item>{{ text|replace('\n', '<br>')|safe }}</h2>
