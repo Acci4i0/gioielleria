@@ -1,7 +1,7 @@
-"""Genera il mockup in dist/.  Uso: python3 build.py"""
-import itertools, json, os, re, shutil
+"""Genera le pagine HTML del mockup accanto ad assets/.  Uso: python3 build.py"""
+import itertools, json, os, re
 from jinja2 import Environment, FileSystemLoader
-ROOT = os.path.dirname(os.path.abspath(__file__)); DIST = os.path.join(ROOT, 'dist')
+ROOT = os.path.dirname(os.path.abspath(__file__)); DIST = ROOT  # le pagine stanno accanto ad assets/: il sito si apre direttamente dalla repo
 load = lambda n: json.load(open(os.path.join(ROOT, 'data', n), encoding='utf-8'))
 logo, cat, f = load('logo.json'), load('catalogo.json'), load('foto.json')
 
@@ -32,7 +32,6 @@ env = Environment(loader=FileSystemLoader(os.path.join(ROOT, 'templates')), auto
 env.filters['euro'] = lambda v: f'{v:,.2f}'.replace(',', '§').replace('.', ',').replace('§', '.') + ' €'
 n = itertools.count(); env.globals.update(uid=lambda: f'mk{next(n)}', logo=logo, foto=f['foto'], prodotti=f['prodotti'], nav=nav)
 
-shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(DIST, 'assets'), dirs_exist_ok=True)
 def out(tpl, fn, **kw): open(os.path.join(DIST, fn), 'w', encoding='utf-8').write(env.get_template(tpl).render(**kw))
 out('home.html', 'index.html', page='home', title='Gioielleria Fochesato | Gioielli e orologi a Chiampo')
 links = sorted(set(re.findall(r'(?:href|action)="([a-z-]+\.html)"', open(os.path.join(DIST, 'index.html')).read())) - {'index.html'})
