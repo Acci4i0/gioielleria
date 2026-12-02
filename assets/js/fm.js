@@ -162,6 +162,8 @@
     var b = $('button', it); if (b && !b.dataset.toggle) b.addEventListener('click', function () { setMenu(!hover() && cur === it.dataset.menu ? '' : it.dataset.menu); });
   });
   $$('[data-toggle]', header).forEach(function (b) { b.addEventListener('click', function () { var m = b.dataset.toggle; setMenu(cur === m && !hover() ? '' : m); }); });
+  // voci semplici (es. Chi siamo): nessun pannello, chiudono il menu aperto e mostrano solo la pastiglia
+  $$('[data-plain]', header).forEach(function (it) { it.addEventListener('mouseenter', function () { if (hover()) { setMenu(''); pill(it); } }); it.addEventListener('mouseleave', function () { if (!cur) pill(null); }); });
   nav.addEventListener('mouseleave', function () { if (hover()) setMenu(''); });
   logo.addEventListener('mouseenter', function () { if (hover()) setMenu(''); });
   $('.veil').addEventListener('click', function () { setMenu(''); });
