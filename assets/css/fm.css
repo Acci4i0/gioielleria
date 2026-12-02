@@ -50,7 +50,7 @@ html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behav
 .veil { position: fixed; inset: 0; z-index: 40; background: rgb(255 255 255 / .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .35s cubic-bezier(0, 0, .58, 1); }
 .menu-open .veil { opacity: 1; pointer-events: auto; }
 .header { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: center; view-transition-name: header; }
-.nav { position: absolute; top: 1.6rem; width: 74rem; max-width: 100%; height: calc(100svh - 3.2rem); overflow: hidden; pointer-events: none; }
+.nav { position: absolute; top: 1.6rem; width: 84rem; max-width: 100%; height: calc(100svh - 3.2rem); overflow: hidden; pointer-events: none; }
 .nav-bg { position: absolute; inset: 0; } .js .nav-bg { transform: scaleX(0); } .ready .nav-bg { transform: none; transition: transform 1.8s var(--snappy) .6s; }
 .nav-bg-in { height: 100%; background: rgb(235 233 230 / .55); backdrop-filter: blur(48px); -webkit-backdrop-filter: blur(48px); clip-path: inset(0 0 calc(100% - var(--h, 4.8rem)) 0 round 2.4rem); transition: clip-path .35s var(--snappy); }
 .menu-open .nav-bg-in { transition-duration: .5s; }
