@@ -4,7 +4,7 @@ import hashlib, io, json, os, urllib.parse, urllib.request
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); CACHE = os.path.join(ROOT, 'tools', '_cache')
 src = dict(l.split() for l in open(os.path.join(ROOT, 'tools', 'candidate.txt')))
-ATMOS = ['p9509036','p15264139','p7615245','u1777126413365','u1785088602212','u1621879577260','u1653316889237','u1515562141207','u1763256614589','p13924051']
+ATMOS = ['p38130760','p34444203','p32652451','p9509036','p15264139','p7615245','u1777126413365','u1785088602212','u1621879577260','u1653316889237','u1515562141207','u1763256614589','p13924051']
 PROD = [('anelli',17),('anelli',8),('bracciali',6),('orecchini',21),('orologi',2),('orecchini',23)]
 def get(u):
     fn = os.path.join(CACHE, hashlib.sha1(u.encode()).hexdigest())
