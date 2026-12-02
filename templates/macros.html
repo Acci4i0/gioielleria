@@ -37,14 +37,7 @@
 </div>
 {% endmacro %}
 
-{% macro title(eyebrow, text, gradient=false, ornament=false, big=false) %}
-<section class="title{{ ' title--grad' if gradient }}{{ ' title--big' if big }}" data-title>
-  <div class="title-in" data-reveal>
-    <div data-item><span class="badge">{{ eyebrow }}</span></div>
-    <h2 data-item>{{ text|replace('\n', '<br>')|safe }}</h2>
-    {% if ornament %}<div class="title-orn" data-item>{{ mono('mono-orn') }}</div>{% endif %}
-  </div>
-  {% if gradient %}
+{% macro grad() %}
   <svg class="grad" viewBox="0 0 1000 2000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <radialGradient id="g1" gradientUnits="userSpaceOnUse" cx="500" cy="520" r="900"><stop offset="0" stop-color="rgba(214,160,130,.34)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/><animate attributeName="r" values="780;1050;780" dur="20s" repeatCount="indefinite"/><animate attributeName="cx" values="450;550;460;540;450" dur="28s" repeatCount="indefinite"/><animate attributeName="cy" values="480;640;500;620;480" dur="26s" repeatCount="indefinite"/></radialGradient>
@@ -53,15 +46,28 @@
     </defs>
     <rect width="1000" height="2000" fill="url(#g1)"/><rect width="1000" height="2000" fill="url(#g2)"/><rect width="1000" height="2000" fill="url(#g3)"/>
   </svg>
-  {% endif %}
+{% endmacro %}
+
+{% macro title(eyebrow, text, gradient=false, ornament=false, big=false) %}
+<section class="title{{ ' title--grad' if gradient }}{{ ' title--big' if big }}" data-title>
+  <div class="title-in" data-reveal>
+    <div data-item><span class="badge">{{ eyebrow }}</span></div>
+    <h2 data-item>{{ text|replace('\n', '<br>')|safe }}</h2>
+    {% if ornament %}<div class="title-orn" data-item>{{ mono('mono-orn') }}</div>{% endif %}
+  </div>
+  {% if gradient %}{{ grad() }}{% endif %}
 </section>
 {% endmacro %}
 
-{% macro card(p) %}
-<a class="pcard" href="{{ p.href }}">
-  <div class="media" data-media><div class="media-clip r-small pcard-tile"><div class="media-zoom"><div class="media-fade">{{ img(p.img, '(max-width: 767px) 100vw, 33vw', p.title) }}</div></div></div></div>
-  <h3>{{ p.name }}</h3>
-  <p class="pcard-brand">{{ p.brand }}</p>
+{# Scheda prodotto: riquadro con foto, sconto, al passaggio la foto si avvicina e compare "Scopri" #}
+{% macro card(p, sizes='(max-width: 767px) 50vw, 33vw') %}
+<a class="pcard" href="{{ p.href }}" data-id="{{ p.id }}" data-cat="{{ p.cat }}" data-gender="{{ p.gender }}" data-brand="{{ p.brand }}" data-fascia="{{ p.fascia }}" data-price="{{ p.price }}" data-sconto="{{ p.sconto }}" data-q="{{ (p.brand ~ ' ' ~ p.title)|lower }}">
+  <div class="media" data-media><div class="media-clip pcard-tile"><div class="media-zoom"><div class="media-fade">{{ img(p.img, sizes, p.brand ~ ' – ' ~ p.tipo) }}</div></div>
+    {% if p.sconto %}<span class="badge badge--solid pcard-off">−{{ p.sconto }}%</span>{% endif %}
+    <span class="pcard-cta">Scopri</span>
+  </div></div>
+  <h3>{{ p.brand }}</h3>
+  <p class="pcard-type">{{ p.tipo }}</p>
   <p class="pcard-price">{% if p.list_price %}<s><span class="sr">Prezzo di listino </span>{{ p.list_price|euro }}</s> {% endif %}{{ p.price|euro }}</p>
 </a>
 {% endmacro %}

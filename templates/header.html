@@ -1,43 +1,44 @@
-{% macro rows() %}
-{% for r in nav.collezioni %}<a class="row" href="{{ r.href }}" data-stagger><span class="row-ic">{{ r.ic|safe }}</span><span>{{ r.t }}</span>{% if r.n %}<span class="badge badge--soft">{{ r.n }}</span>{% endif %}</a>{% endfor %}
+{% macro search() %}<form class="row row--search" action="gioielli.html" data-stagger><span class="row-ic"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><input type="search" name="q" placeholder="Cerca un gioiello o un brand" aria-label="Cerca"></form>{% endmacro %}
+{% macro rows(items) %}
+{% for r in items %}<a class="row" href="{{ r.href }}" data-stagger><span class="row-ic">{{ r.ic|safe }}</span><span>{{ r.t }}</span>{% if r.n %}<span class="badge badge--soft">{{ r.n }}</span>{% endif %}</a>{% endfor %}
 {% endmacro %}
-{% macro cards() %}
+{% macro photo(k, label, href) %}<a class="ncard" href="{{ href }}" data-stagger>{{ m.img(foto[k], '640px', '') }}<span class="ncard-tag">{{ label }}</span></a>{% endmacro %}
+{% macro maison() %}
 {% for c in nav.maison %}<a class="ncard{{ ' ncard--brown' if not c.img }}" href="{{ c.href }}" data-stagger>{% if c.img %}{{ m.img(foto[c.img], '640px', '') }}<span class="ncard-tag">{{ c.t }}</span>{% else %}<span>{{ c.t }}</span>{% endif %}</a>{% endfor %}
 {% endmacro %}
+{% set burger %}<svg class="b1" viewBox="0 0 16 16"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="b2" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>{% endset %}
 <div class="veil" aria-hidden="true"></div>
 <header class="header" data-header>
   <nav class="nav" aria-label="Principale">
     <div class="nav-bg"><div class="nav-bg-in"></div></div>
     <div class="nav-bar"><div class="nav-bar-in">
       <div class="nav-side nav-side--l" data-side>
-        <div class="nav-it only-d" data-menu="collezioni"><button type="button" aria-expanded="false">Collezioni</button></div>
-        <div class="nav-it only-d" data-menu="maison"><button type="button" aria-expanded="false">La gioielleria</button></div>
-        <div class="nav-it only-m"><button class="burger" type="button" data-toggle="mobile" aria-label="Menu" aria-expanded="false"><svg class="b1" viewBox="0 0 16 16"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="b2" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+        <div class="nav-it only-d" data-menu="gioielli"><a href="gioielli.html">Gioielli</a></div>
+        <div class="nav-it only-d" data-menu="orologi"><a href="orologi.html">Orologi</a></div>
+        <div class="nav-it only-m"><button class="burger" type="button" data-toggle="mobile" aria-label="Menu" aria-expanded="false">{{ burger }}</button></div>
       </div>
       <a class="nav-logo" href="index.html" aria-label="Gioielleria Fochesato, home">
         <span class="nl-mono">{{ m.mono() }}</span>
         <span class="nl-words"><span class="nl-a">{{ m.word('fochesato') }}</span><span class="nl-b"><svg class="nl-bm" viewBox="69 19 67 96" aria-hidden="true"><use href="#fm-mono" fill="currentColor"/></svg>{{ m.word('gioielleria', 'nl-bw') }}</span></span>
       </a>
       <div class="nav-side nav-side--r" data-side>
-        <div class="nav-it only-d" data-menu="regali"><a href="collezione-idee-regalo.html">Regali</a></div>
+        <div class="nav-it only-d" data-menu="accessori"><a href="accessori.html">Accessori</a></div>
+        <div class="nav-it only-d" data-menu="regali"><a href="regali.html">Regali</a></div>
         <div class="nav-it" data-menu="cart"><button type="button" data-toggle="cart" aria-expanded="false"><span class="cart-l">Carrello<i class="cart-dot" hidden></i></span></button></div>
       </div>
     </div></div>
     <div class="nav-panels" data-lenis-prevent>
-      <div class="panel" data-panel="collezioni" hidden>
-        <form class="row row--search" action="collezione-novita.html" data-stagger><span class="row-ic"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><input type="search" name="q" placeholder="Cerca un gioiello o un brand" aria-label="Cerca"></form>
-        {{ rows() }}
-        <a class="ncard ncard--white" href="brand.html" data-stagger><span>Tutti i brand</span></a>
-        <a class="ncard ncard--brown" href="collezione-idee-regalo.html" data-stagger><span class="ncard-col"><span class="badge badge--gold">Ricorrenze</span>Idee regalo</span></a>
-      </div>
-      <div class="panel" data-panel="maison" hidden>{{ cards() }}</div>
+      <div class="panel" data-panel="gioielli" hidden>{{ search() }}{{ rows(nav.gioielli) }}{{ photo('u1785088602212', 'Novità della stagione', 'gioielli.html') }}</div>
+      <div class="panel" data-panel="orologi" hidden>{{ rows(nav.orologi) }}{{ photo('u1621879577260', 'Tutti gli orologi', 'orologi.html') }}</div>
+      <div class="panel" data-panel="accessori" hidden>{{ rows(nav.accessori) }}{{ photo('p13924051', 'Tutti gli accessori', 'accessori.html') }}</div>
+      <div class="panel" data-panel="regali" hidden>{{ rows(nav.regali) }}<a class="ncard ncard--brown" href="regali.html" data-stagger><span class="ncard-col"><span class="badge badge--gold">Ricorrenze</span>Tutte le idee regalo</span></a></div>
       <div class="panel" data-panel="cart" hidden data-cart></div>
       <div class="panel panel--m" data-panel="mobile" hidden>
-        <button class="ncard ncard--white" type="button" data-tab="c" aria-expanded="true" data-stagger><span>Collezioni</span></button>
-        <div data-tabbody="c"><form class="row row--search" action="collezione-novita.html" data-stagger><span class="row-ic"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><input type="search" name="q" placeholder="Cerca un gioiello o un brand" aria-label="Cerca"></form>{{ rows() }}</div>
-        <button class="ncard ncard--soft" type="button" data-tab="g" aria-expanded="false" data-stagger><span>La gioielleria</span></button>
-        <div data-tabbody="g" hidden>{{ cards() }}</div>
-        <a class="ncard ncard--brown" href="collezione-idee-regalo.html" data-stagger><span>Idee regalo <span class="badge badge--gold">Ricorrenze</span></span></a>
+        {% for k, t in [('gioielli', 'Gioielli'), ('orologi', 'Orologi'), ('accessori', 'Accessori'), ('regali', 'Regali'), ('maison', 'La gioielleria')] %}
+        <button class="ncard {{ 'ncard--white' if loop.first else 'ncard--soft' }}" type="button" data-tab="{{ k }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" data-stagger><span>{{ t }}</span></button>
+        <div data-tabbody="{{ k }}"{{ ' hidden' if not loop.first }}>{% if loop.first %}{{ search() }}{% endif %}{% if k == 'maison' %}{{ maison() }}{% else %}{{ rows(nav[k]) }}{% endif %}</div>
+        {% endfor %}
+        <a class="ncard ncard--brown" href="accedi.html" data-stagger><span>Accedi</span></a>
       </div>
     </div>
   </nav>

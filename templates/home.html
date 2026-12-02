@@ -6,10 +6,10 @@
   <div class="hero-in">
     <div class="hero-head">
       <h1 class="sr">Gioielleria Fochesato, gioielli e orologi a Chiampo dal 2000</h1>
-      <div class="hero-logo" aria-hidden="true">{{ m.mono('mono-hero') }}<span class="hl-w hl-g">{{ m.word('gioielleria') }}</span><span class="hl-w hl-f">{{ m.word('fochesato') }}</span></div>
+      <div class="hero-logo" aria-hidden="true">{{ m.mono('mono-hero') }}</div>
     </div>
     <div class="hero-grid">
-      {% for k, href, alt, pos in [('p9509036','collezione-collane.html','Collane','60% 40%'),('p15264139','collezione-orecchini.html','Orecchini','50% 35%'),('p7615245','collezione-novita.html','Novità','30% 40%')] %}
+      {% for k, href, alt, pos in [('p9509036','gioielli.html?f=collane','Collane','60% 40%'),('p15264139','gioielli.html?f=orecchini','Orecchini','50% 35%'),('p7615245','gioielli.html','Novità','30% 40%')] %}
       <div class="arch"><div class="arch-in" style="--i:{{ loop.index0 }}"><a href="{{ href }}" aria-label="{{ alt }}">{{ m.media(foto[k], 'none', 'fill', '(max-width: 767px) 100vw, 40vw', alt, '', loop.index == 2, pos) }}</a></div></div>
       {% endfor %}
     </div>
@@ -23,11 +23,11 @@
 {# 3. Anteprima + foto che si scopre #}
 <section class="preview">
   <div class="preview-panel" data-preview>
-    <a class="preview-link" href="collezione-collane.html" data-reveal>
+    <a class="preview-link" href="gioielli.html?f=collane" data-reveal>
       <div class="preview-head" data-item><p>Oro e oro rosa</p><span class="badge badge--solid">In evidenza</span></div>
       <p class="preview-big" data-item>La luce calda<br><span>dell’oro</span></p><div></div>
     </a>
-    <div class="preview-cta" data-reveal><div data-item><a class="btn btn--soft" href="collezione-collane.html">Scopri le collane</a><a class="btn btn--brown" href="collezione-orecchini.html">Orecchini</a></div></div>
+    <div class="preview-cta" data-reveal><div data-item><a class="btn btn--soft" href="gioielli.html?f=collane">Scopri le collane</a><a class="btn btn--brown" href="gioielli.html?f=orecchini">Orecchini</a></div></div>
   </div>
   {# 4. Video a tutto schermo che si scopre sotto il pannello #}
   <div class="sticky" data-sticky><div class="sticky-box"><div class="sticky-move">{{ m.video('mano-fuoco', 'none', 'fill static') }}</div></div><button class="caption caption--abs" type="button"><span class="caption-plus" aria-hidden="true">+</span><span class="caption-text">Video d’atmosfera</span></button></div>
@@ -51,16 +51,22 @@
 </section>
 </div>
 
-{# 5. Selezione prodotti (ShopPLP) #}
+{# 6. Selezione prodotti #}
 <section class="shop">
-  {{ m.title('La selezione', 'Scelti per te') }}
-  <div class="shop-panel"><div class="shop-grid">{% for p in prodotti[:3] %}{{ m.card(p) }}{% endfor %}</div>
-  <div class="shop-more"><a class="btn btn--soft" href="collezione-novita.html">Vedi tutte le novità</a></div></div>
+  <div class="shop-panel">
+    <div class="shop-head" data-reveal>
+      <div data-item><span class="badge">La selezione</span></div>
+      <h2 class="script-title" data-item>Scelti per te</h2>
+      <p data-item>Quattro pezzi che amiamo questa stagione, dal nostro negozio di Chiampo.</p>
+      <div class="seg" data-item><a href="gioielli.html">Gioielli</a><a href="orologi.html">Orologi</a><a href="accessori.html">Accessori</a><a href="regali.html">Regali</a></div>
+    </div>
+    <div class="shop-grid shop-grid--4">{% for p in scelti %}{{ m.card(p, '(max-width: 767px) 80vw, 25vw') }}{% endfor %}</div>
+  </div>
 </section>
 
 {# 6. Banner #}
 <section class="banner-wrap"><div class="banner" data-reveal="group">
-  <div class="banner-txt"><div data-item><span class="badge badge--gold">Idee regalo</span></div><h2 data-item>Un pensiero prezioso,<br>scelto insieme</h2><div data-item><a class="btn btn--glass" href="collezione-idee-regalo.html">Trova il regalo</a></div></div>
+  <div class="banner-txt"><div data-item><span class="badge badge--gold">Idee regalo</span></div><h2 data-item>Un pensiero prezioso,<br>scelto insieme</h2><div data-item><a class="btn btn--glass" href="regali.html">Trova il regalo</a></div></div>
   <div class="banner-img" data-item>{{ m.media(foto.u1653316889237, 'archleft', 'fill', '(max-width: 767px) 100vw, 50vw', 'Anello su nastro di raso', 'Immagine d’atmosfera', false, '62% 50%') }}</div>
 </div></section>
 {% endblock %}

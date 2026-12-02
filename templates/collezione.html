@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block main %}
+{# Testata della categoria: titolo su sfumatura (TitleSection) con il nome in corsivo #}
+<section class="title title--grad title--cat" data-title>
+  <div class="title-in" data-reveal>
+    <div data-item><span class="badge">{{ c.prodotti|length }} pezzi · {{ c.brands|length }} brand</span></div>
+    <h1 class="script-title" data-item>{{ c.titolo }}</h1>
+    <p class="cat-sub" data-item>{{ c.sotto }}</p>
+  </div>
+  {{ m.grad() }}
+</section>
+
+<section class="shop shop--cat" data-collezione data-chiave="{{ c.chiave }}">
+  <div class="shop-panel">
+    <div class="filters" data-reveal>
+      <div class="seg" data-item role="group" aria-label="Filtra">
+        {% for v, t in c.filtri %}<button type="button" data-f="{{ v }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ t }}</button>{% endfor %}
+      </div>
+      <div class="filters-r" data-item>
+        <label class="pill-select"><span class="sr">Brand</span><select data-brand><option value="">Tutti i brand</option>{% for b in c.brands %}<option>{{ b }}</option>{% endfor %}</select></label>
+        <label class="pill-select"><span class="sr">Ordina</span><select data-sort><option value="">In evidenza</option><option value="asc">Prezzo crescente</option><option value="desc">Prezzo decrescente</option><option value="off">Sconti</option></select></label>
+      </div>
+    </div>
+    <p class="filters-count" data-count></p>
+    <div class="shop-grid" data-grid>{% for p in c.prodotti %}{{ m.card(p) }}{% endfor %}</div>
+    <p class="shop-empty" data-empty hidden>Nessun pezzo con questi filtri.</p>
+    <div class="shop-more"><button class="btn btn--soft" type="button" data-more>Mostra altri</button></div>
+  </div>
+</section>
+{% endblock %}
