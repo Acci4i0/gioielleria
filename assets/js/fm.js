@@ -88,6 +88,36 @@
     if (!reduce.matches) { addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll(); }
   }
 
+  // ---------- pagina categoria: filtri, brand, ordinamento, "Mostra altri" (12 alla volta) ----------
+  var col = $('[data-collezione]');
+  if (col) {
+    var grid = $('[data-grid]', col), cards = $$('.pcard', grid), key = col.dataset.chiave, shown = 12, qs = new URLSearchParams(location.search);
+    var st = { f: qs.get('f') || 'tutti', brand: qs.get('brand') || '', sort: '', q: (qs.get('q') || '').toLowerCase().trim() };
+    var segB = $$('[data-f]', col), selB = $('[data-brand]', col), selS = $('[data-sort]', col), more = $('[data-more]', col);
+    if (!segB.some(function (b) { return b.dataset.f === st.f; })) st.f = 'tutti';
+    if (st.brand) selB.value = st.brand;
+    var dsKey = { cat: 'cat', gender: 'gender', brand: 'brand', fascia: 'fascia' }[key];
+    function apply(reset) {
+      if (reset) shown = 12;
+      segB.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === st.f)); });
+      var ok = cards.filter(function (c) {
+        return (st.f === 'tutti' || c.dataset[dsKey] === st.f) && (!st.brand || c.dataset.brand === st.brand) && (!st.q || c.dataset.q.indexOf(st.q) > -1);
+      });
+      if (st.sort) ok.sort(function (a, b) { return st.sort === 'asc' ? a.dataset.price - b.dataset.price : st.sort === 'desc' ? b.dataset.price - a.dataset.price : b.dataset.sconto - a.dataset.sconto; });
+      else ok.sort(function (a, b) { return cards.indexOf(a) - cards.indexOf(b); });
+      cards.forEach(function (c) { c.classList.add('is-hidden'); });
+      ok.forEach(function (c, i) { grid.appendChild(c); c.classList.remove('is-hidden'); c.classList.toggle('is-more', i >= shown); });
+      $('[data-count]', col).textContent = ok.length + (ok.length === 1 ? ' pezzo' : ' pezzi') + (st.q ? ' per “' + st.q + '”' : '');
+      $('[data-empty]', col).hidden = ok.length > 0; more.hidden = ok.length <= shown;
+    }
+    segB.forEach(function (b) { b.addEventListener('click', function () { st.f = b.dataset.f; apply(true); }); });
+    selB.addEventListener('change', function () { st.brand = selB.value; apply(true); });
+    selS.addEventListener('change', function () { st.sort = selS.value; apply(true); });
+    more.addEventListener('click', function () { shown += 12; apply(false); });
+    $$('.row--search input').forEach(function (i) { i.value = st.q; });
+    apply(true);
+  }
+
   // didascalie: tocco
   $$('.caption').forEach(function (c) { c.addEventListener('click', function () { c.classList.toggle('open'); }); });
 
@@ -99,7 +129,7 @@
   function setHeight() { var p = cur && $('[data-panel="' + cur + '"]', panels); nav.style.setProperty('--h', p && !p.hidden ? Math.min(p.scrollHeight + 4.8 * parseFloat(getComputedStyle(root).fontSize), nav.clientHeight) + 'px' : '4.8rem'); }
   // indici di claudetype: righe da -1, la prima card riparte dall'indice dell'ultima riga; carrello da 1 (vuoto 0)
   function enter(p) { var k = p.dataset.panel, d = k === 'mobile', n = k === 'cart' ? (read().length ? 1 : 0) : d ? 0 : -1, card = false; $$('[data-stagger]', p).forEach(function (el) { if (el.offsetParent === null) return;
-    if (k === 'collezioni' && el.classList.contains('ncard') && !card) { card = true; n--; } var i = n++;
+    if (!d && el.classList.contains('ncard') && !card && n > 0) { card = true; n--; } var i = n++;
     el.getAnimations().forEach(function (a) { a.cancel(); });
     if (reduce.matches) return;
     if (d) el.animate({ opacity: [0, 1] }, { duration: 600, delay: i * 50, fill: 'backwards' });
