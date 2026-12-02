@@ -5,7 +5,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, 'tools', '_cache'); os.makedirs(CACHE, exist_ok=True)
 BASE = 'https://www.gioielleriafochesato.com'
-CATS = ['anelli', 'collane', 'bracciali', 'orecchini', 'orologi']
+CATS = ['anelli', 'collane', 'bracciali', 'orecchini', 'orologi', 'accessori']
 
 def get(path):
     url = BASE + urllib.parse.quote(urllib.parse.unquote(path), safe='/:')
