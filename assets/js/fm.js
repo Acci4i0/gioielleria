@@ -40,7 +40,22 @@
   // ---------- immagini: opacità al caricamento ----------
   $$('.media-fade img').forEach(function (i) { var f = i.closest('.media-fade'), on = function () { f.classList.add('on'); }; if (i.complete && i.naturalWidth) on(); else { i.addEventListener('load', on); i.addEventListener('error', on); } });
 
+  // ---------- video: versione leggera sui telefoni, partono solo quando sono in vista ----------
+  var SRC = { 'mano-fuoco': ['540', '1080'], bracciale: ['640', '640'] };
+  $$('video[data-video]').forEach(function (v) { v.closest('.media-fade').classList.add('on'); });
+  var vo = new IntersectionObserver(function (es) { es.forEach(function (e) {
+    var v = e.target;
+    if (e.isIntersecting) {
+      if (!v.src) { var s = SRC[v.dataset.video]; v.src = 'assets/video/' + v.dataset.video + '-' + s[innerWidth < 768 ? 0 : 1] + '.mp4'; }
+      if (!reduce.matches) { var pr = v.play(); if (pr) pr.catch(function () {}); }
+    } else if (v.src) v.pause();
+  }); }, { rootMargin: '200px 0px' });
+  $$('video[data-video]').forEach(function (v) { vo.observe(v); });
+
   function start() {
+    // logo della hero: il monogramma si disegna, poi le scritte si scoprono (CSS)
+    var hm = $('.mono-hero'); if (hm) runMono(hm, 1);
+
     // comparse HT / Lx, una volta sola
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
     $$('[data-reveal]').forEach(function (r) { if (r.dataset.reveal === 'group') $$('[data-item]', r).forEach(function (x, i) { x.style.setProperty('--d', i * .1 + 's'); }); io.observe(r); });
